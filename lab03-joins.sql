@@ -3,6 +3,10 @@
 USE BikeStores;
 GO
 
+-- ============================================
+-- INNER JOIN
+-- ============================================
+
 -- Task 1: Staff details with their store name and city
 SELECT st.staff_id,
        st.first_name,
@@ -56,6 +60,10 @@ INNER JOIN sales.stores AS s
 WHERE s.store_name = 'Baldwin Bikes'
   AND sk.quantity > 0;
 
+-- ============================================
+-- OUTER JOIN
+-- ============================================
+
 -- Task 6: All customers with their order IDs and dates (LEFT OUTER JOIN)
 SELECT c.*,
        o.order_id,
@@ -86,7 +94,11 @@ FULL OUTER JOIN sales.order_items AS oi
     ON p.product_id = oi.product_id
 WHERE oi.order_id IS NULL;
 
--- Task 9: All possible brand-category combinations (CROSS JOIN)
+-- ============================================
+-- CROSS JOIN
+-- ============================================
+
+-- Task 9: All possible brand-category combinations
 SELECT b.*,
        c.*
 FROM production.brands AS b
